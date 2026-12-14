@@ -34,6 +34,15 @@
         android:name="android.hardware.sensor.accelerometer"
         android:required="false" />
 
+    <!-- android:screenOrientation="portrait" below makes AAPT auto-add this
+         feature as required="true", which blocks install on devices with no
+         native portrait mode (tablets locked to landscape, Desktop mode,
+         Android XR). Declaring it explicitly as not required lifts that block;
+         the activity still locks to portrait whenever it does run. -->
+    <uses-feature
+        android:name="android.hardware.screen.portrait"
+        android:required="false" />
+
     <application
         android:name=".NorteiaApp"
         android:allowBackup="true"
